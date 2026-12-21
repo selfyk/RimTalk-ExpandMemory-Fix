@@ -51,7 +51,9 @@ public static class PlayerChatDebugPatch
 
         var pawns = __args.OfType<Pawn>().ToList();
         string from = pawns.ElementAtOrDefault(0)?.LabelShort ?? "Player";
-        string to = pawns.ElementAtOrDefault(1)?.LabelShort ?? "None";
+        // Check the 4th argument (bool) to detect announcements/broadcasts
+        bool isAnnounce = __args.Length > 3 && __args[3] is bool b && b;
+        string to = isAnnounce ? "Everyone" : (pawns.ElementAtOrDefault(1)?.LabelShort ?? "None");
         Log.Message($"[MemoryDebugLog] PlayerChat | From={from} -> To={to} | Text={message}");
     }
 }
@@ -83,7 +85,24 @@ public static class PawnChatDebugPatch
         if (!DialogueDebugLogConfig.EnableChatDebugLog || __args == null)
             return;
 
-        // Safely print arguments to inspect the pawn response structure
+        // Unpack the response list to read each pawn's Name and Text
+        if (__args.Length > 0 && __args[0] is System.Collections.IList responses)
+        {
+            foreach (var resp in responses)
+            {
+                if (resp == null) continue;
+                var type = resp.GetType();
+                string name = AccessTools.Property(type, "Name")?.GetValue(resp, null) as string ?? "Unknown";
+                string text = AccessTools.Property(type, "Text")?.GetValue(resp, null) as string ?? "";
+                if (!string.IsNullOrEmpty(text))
+                {
+                    Log.Message($"[MemoryDebugLog] PawnChat | From={name} | Text={text}");
+                }
+            }
+            return;
+        }
+
+        // Fallback if the argument structure does not match IList
         Log.Message($"[MemoryDebugLog] PawnChat | Args={__args.Length} | Data={string.Join(" | ", __args.Select(a => a?.ToString() ?? "null"))}");
     }
 }
