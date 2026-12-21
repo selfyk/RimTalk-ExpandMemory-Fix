@@ -131,7 +131,12 @@ public static class MustacheVariableHelper
 				MethodInfo method = type.GetMethod("TryGetPawnVariable", BindingFlags.Static | BindingFlags.Public);
 				if (method != null)
 				{
-					object[] array = new object[3] { propertyName, pawn, null };
+					// Bersihkan prefix "pawn." kalau kepake dobel
+					string cleanName = propertyName.StartsWith("pawn.", StringComparison.OrdinalIgnoreCase)
+						? propertyName.Substring(5)
+						: propertyName;
+
+					object[] array = new object[3] { cleanName, pawn, null };
 					if ((bool)method.Invoke(null, array))
 					{
 						value = array[2] as string;

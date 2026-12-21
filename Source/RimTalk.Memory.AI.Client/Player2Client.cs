@@ -71,6 +71,7 @@ public sealed class Player2Client : IAIClient
 		{
 			payload.URL = _baseUrl + "/chat/completions";
 			payload.ErrorMessage = ex.Message;
+			Log.Warning("[RimTalk.Memory.AI] Player2 failed: " + ex.Message);
 			return payload;
 		}
 	}
@@ -102,6 +103,10 @@ public sealed class Player2Client : IAIClient
 				_apiKey = tuple.Value.Item1;
 				_baseUrl = tuple.Value.Item2;
 			}
+			else
+			{
+				Log.Warning("[RimTalk.Memory.AI] EnsureLocalConnectionAsync got null from TryGetLocalConnectionAsync.");
+			}
 		}
 	}
 
@@ -117,8 +122,7 @@ public sealed class Player2Client : IAIClient
 			request.SetRequestHeader("player2-game-key", "01a05876-8d6b-7376-92ef-0e51b45d130c");
 			request.timeout = 120;
 			await SendWebRequestAsync(request);
-			UnityWebRequest.Result result = request.result;
-			if ((int)result - 2 <= 1)
+			if (request.result != UnityWebRequest.Result.Success)
 			{
 				string text = request.downloadHandler.text;
 				throw new InvalidOperationException(string.IsNullOrWhiteSpace(text) ? request.error : text);
@@ -142,12 +146,13 @@ public sealed class Player2Client : IAIClient
 				{
 					health.timeout = 2;
 					await SendWebRequestAsync(health);
-					UnityWebRequest.Result result = health.result;
-					if ((int)result - 2 <= 1)
+					if (health.result != UnityWebRequest.Result.Success)
 					{
+						Log.Warning($"[RimTalk.Memory.AI] Health failed at {baseUrl}: result={health.result}, code={health.responseCode}, err={health.error}");
 						continue;
 					}
-					UnityWebRequest login = new UnityWebRequest(baseUrl + "/login/web/01a05876-8d6b-7376-92ef-0e51b45d130c", "POST");
+
+					UnityWebRequest login = new UnityWebRequest(baseUrl + "/login/web/" + GameClientId, "POST");
 					try
 					{
 						login.uploadHandler = (UploadHandler)new UploadHandlerRaw(Encoding.UTF8.GetBytes("{}"));
@@ -155,18 +160,20 @@ public sealed class Player2Client : IAIClient
 						login.SetRequestHeader("Content-Type", "application/json");
 						login.timeout = 3;
 						await SendWebRequestAsync(login);
-						UnityWebRequest.Result reqResult = login.result;
-						if ((int)reqResult - 2 <= 1)
+						string loginBody = login.downloadHandler.text;
+						if (login.result != UnityWebRequest.Result.Success)
 						{
-							goto end_IL_011a;
+							Log.Warning($"[RimTalk.Memory.AI] Login failed at {baseUrl}: result={login.result}, code={login.responseCode}, err={login.error}, body={loginBody}");
+							continue;
 						}
-						if (JsonUtil.TryDeserializeFromJson<Player2LoginResponse>(login.downloadHandler.text, out var result2, out var _) && !string.IsNullOrWhiteSpace(result2?.P2Key))
+
+						if (JsonUtil.TryDeserializeFromJson<Player2LoginResponse>(loginBody, out var result2, out var err) && !string.IsNullOrWhiteSpace(result2?.P2Key))
 						{
 							Log.Message("[RimTalk.Memory.AI] Player2 local app detected at " + baseUrl + ".");
 							return (result2.P2Key, baseUrl);
 						}
-						continue;
-					end_IL_011a:;
+
+						Log.Warning($"[RimTalk.Memory.AI] Login parse failed at {baseUrl}: body={loginBody}, err={err}");
 					}
 					finally
 					{
@@ -178,8 +185,9 @@ public sealed class Player2Client : IAIClient
 					((IDisposable)health)?.Dispose();
 				}
 			}
-			catch
+			catch (Exception ex)
 			{
+				Log.Warning($"[RimTalk.Memory.AI] Player2 probe failed at {baseUrl}: {ex.Message}");
 			}
 		}
 		return null;

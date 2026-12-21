@@ -33,6 +33,8 @@ public static class KnowledgeVariableProvider
 
 	private static List<KnowledgeScore> _cachedScores;
 
+	private static object _cachedContext;
+
 	private static int _cachedTick = -1;
 
 	private static readonly object _cacheLock = new object();
@@ -81,7 +83,7 @@ public static class KnowledgeVariableProvider
 				return "(No world knowledge available)";
 			}
 			string text2 = memoryManager.CommonKnowledge.InjectKnowledgeWithDetails(text, settings.maxInjectedKnowledge, out var _, propertyValue, val);
-			string variableValue = GetVariableValue(promptContext, "dialogue.type");
+			string variableValue = GetVariableValue(promptContext, "DialogueType");
 			lock (_contextLock)
 			{
 				KnowledgeInjectionContext knowledgeInjectionContext = new KnowledgeInjectionContext
@@ -189,7 +191,7 @@ public static class KnowledgeVariableProvider
 		int num = ((tickManager != null) ? tickManager.TicksGame : 0);
 		lock (_cacheLock)
 		{
-			if (_cachedScores != null && _cachedTick == num)
+			if (_cachedScores != null && _cachedTick == num && ReferenceEquals(_cachedContext, promptContext))
 			{
 				return _cachedScores;
 			}
@@ -214,7 +216,7 @@ public static class KnowledgeVariableProvider
 			return null;
 		}
 		memoryManager.CommonKnowledge.InjectKnowledgeWithDetails(text, settings.maxInjectedKnowledge, out var scores, propertyValue, val);
-		string variableValue = GetVariableValue(promptContext, "dialogue.type");
+		string variableValue = GetVariableValue(promptContext, "DialogueType");
 		lock (_contextLock)
 		{
 			_lastContext = new KnowledgeInjectionContext
@@ -231,6 +233,7 @@ public static class KnowledgeVariableProvider
 		{
 			_cachedScores = scores;
 			_cachedTick = num;
+			_cachedContext = promptContext;
 			return scores;
 		}
 	}
@@ -239,12 +242,12 @@ public static class KnowledgeVariableProvider
 	{
 		return category switch
 		{
-			KnowledgeCategory.Instructions => "Rules", 
-			KnowledgeCategory.Lore => "Lore", 
-			KnowledgeCategory.PawnStatus => "Colonist status", 
-			KnowledgeCategory.History => "History", 
-			KnowledgeCategory.Other => "Other", 
-			_ => "Unknown", 
+			KnowledgeCategory.Instructions => "Rules",
+			KnowledgeCategory.Lore => "Lore",
+			KnowledgeCategory.PawnStatus => "Colonist status",
+			KnowledgeCategory.History => "History",
+			KnowledgeCategory.Other => "Other",
+			_ => "Unknown",
 		};
 	}
 
@@ -393,18 +396,18 @@ public static class KnowledgeVariableProvider
 	{
 		switch (variableName)
 		{
-		case "dialogue.prompt":
-		case "prompt":
-			return GetPropertyValue<string>(ctx, "DialoguePrompt");
-		case "dialogue.type":
-			return GetPropertyValue<string>(ctx, "DialogueType");
-		case "dialogue.status":
-			return GetPropertyValue<string>(ctx, "DialogueStatus");
-		case "pawn.context":
-		case "context":
-			return GetPropertyValue<string>(ctx, "PawnContext");
-		default:
-			return null;
+			case "DialoguePrompt":
+			case "prompt":
+				return GetPropertyValue<string>(ctx, "DialoguePrompt");
+			case "DialogueType":
+				return GetPropertyValue<string>(ctx, "DialogueType");
+			case "DialogueStatus":
+				return GetPropertyValue<string>(ctx, "DialogueStatus");
+			case "pawn.context":
+			case "context":
+				return GetPropertyValue<string>(ctx, "PawnContext");
+			default:
+				return null;
 		}
 	}
 
@@ -426,7 +429,7 @@ public static class KnowledgeVariableProvider
 			MethodInfo methodInfo = type.GetMethod("Render", BindingFlags.Static | BindingFlags.Public) ?? type.GetMethod("Parse", BindingFlags.Static | BindingFlags.Public);
 			if (methodInfo != null)
 			{
-				object[] parameters = ((methodInfo.GetParameters().Length < 3) ? new object[2] { text, ctx } : new object[3] { text, ctx, false });
+				object[] parameters = ((methodInfo.GetParameters().Length < 3) ? new object[2] { text, ctx } : new object[3] { text, ctx, true });
 				string text2 = methodInfo.Invoke(null, parameters) as string;
 				if (!string.IsNullOrEmpty(text2) && text2 != text)
 				{
