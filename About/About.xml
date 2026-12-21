@@ -6,10 +6,9 @@
   <modVersion>3.4.0</modVersion>
   <url>https://steamcommunity.com/sharedfiles/filedetails/?id=3608181242</url>
   <supportedVersions>
-    <li>1.6</li>
-	<li>1.7</li>
+    <li>1.7</li>
   </supportedVersions>
-  <description>An English build of RimTalk - Expand Memory by SANGUO. Use it INSTEAD of the original, not together with it (both have the same mod id; the game loads only one).
+  <description>An English build of RimTalk - Expand Memory by SANGUO, updated and verified for RimWorld 1.7. Use it INSTEAD of the original, not together with it (both share the same mod id; the game loads only one).
 
 A memory add-on for RimTalk. It gives every colonist layered memories, so the AI remembers more when they talk and they sound more like real people.
 
@@ -23,16 +22,16 @@ The "Memory" button at the bottom of the screen: cards in time order, one colour
 Background facts with tags and an importance, for everyone or for one colonist, brought in when a talk touches the matching topic. A tag tester shows what would match and why.
 
 [Other]
-Works with OpenAI, DeepSeek, Gemini and others, with its own settings if you do not want to use RimTalk's. Prompts can be normalised with your own text replacement rules. Old saves keep working.
+Works with OpenAI, DeepSeek, Gemini and others, with its own settings if you do not want to use RimTalk's. Prompts can be normalised with your own text replacement rules. Existing saves remain compatible.
 
 [What this English build changes, compared with the original]
-The mod already had English menus, but hundreds of texts were written into its program file in Chinese, where no language file reaches: the time marks and action notes in the memory window, the header of recorded talks, tags, the edit window, messages, the knowledge library's categories, log lines - and the two instructions that ask the AI for summaries, which is why summaries came back in Chinese. All of it is English now; the layer names are plainer (Fresh, Recent, Day summaries, Long-term) and the "How to use" button holds a real how-to. Nothing about how the mod works was changed.
+The mod already had English menus, but hundreds of texts were written into its program file in Chinese, where no language file reaches: the time marks and action notes in the memory window, the header of recorded talks, tags, the edit window, messages, the knowledge library's categories, log lines - and the two instructions that ask the AI for summaries, which is why summaries came back in Chinese. All of it is English now; the layer names are plainer (Fresh, Recent, Day summaries, Long-term) and the "How to use" button holds a real how-to. Core memory mechanics remain intact, with RimWorld 1.7 compatibility verified.
 
 [Requirements]
-* Harmony
-* RimTalk
+- Harmony
+- RimTalk
 
-Credit: the mod, its code and its ideas are SANGUO's and the English build is concrete's. This is a 1.7 fix, offered to English-speaking players.</description>
+Credit: Original mod, code, and ideas by SANGUO; English build by concrete; RimWorld 1.7 update/fix by MoshB.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

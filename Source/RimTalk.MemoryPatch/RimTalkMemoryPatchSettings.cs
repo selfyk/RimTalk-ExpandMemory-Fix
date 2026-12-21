@@ -338,15 +338,6 @@ public class RimTalkMemoryPatchSettings : ModSettings
 
 	public override void ExposeData()
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Invalid comparison between Unknown and I4
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Invalid comparison between Unknown and I4
-		//IL_0496: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049c: Invalid comparison between Unknown and I4
-		//IL_0524: Unknown result type (might be due to invalid IL or missing references)
-		//IL_052a: Invalid comparison between Unknown and I4
-		((ModSettings)this).ExposeData();
 		Scribe_Collections.Look<ReplacementRule>(ref normalizationRules, "normalizationRules", (LookMode)2, Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && normalizationRules == null)
 		{

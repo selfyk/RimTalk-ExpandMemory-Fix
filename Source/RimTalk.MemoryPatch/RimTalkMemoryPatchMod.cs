@@ -43,10 +43,7 @@ public class RimTalkMemoryPatchMod : Mod
 
 	public override void DoSettingsWindowContents(Rect inRect)
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		Settings.DoSettingsWindowContents(inRect);
-		((Mod)this).DoSettingsWindowContents(inRect);
+		Settings?.DoSettingsWindowContents(inRect);
 	}
 
 	public override string SettingsCategory()
@@ -56,7 +53,7 @@ public class RimTalkMemoryPatchMod : Mod
 
 	public override void WriteSettings()
 	{
-		((Mod)this).WriteSettings();
+		Settings?.Write();
 		PromptNormalizer.UpdateRules(Settings.normalizationRules);
 		RimTalkMemoryPatchSettings settings = Settings;
 		int apiSettingsHash = GetApiSettingsHash(settings);
