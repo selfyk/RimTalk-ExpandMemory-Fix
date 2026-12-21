@@ -111,6 +111,8 @@ public static class MustacheVariableHelper
 		return _cachedPawnProperties.Contains(propertyName);
 	}
 
+	private static readonly HashSet<string> _failedPropertyLogs = new HashSet<string>();
+
 	public static bool TryGetPawnPropertyValue(string propertyName, Pawn pawn, out string value)
 	{
 		value = null;
@@ -118,62 +120,251 @@ public static class MustacheVariableHelper
 		{
 			return false;
 		}
+
 		Assembly rimTalkAssembly = GetRimTalkAssembly();
 		if (rimTalkAssembly == null)
 		{
 			return false;
 		}
+
+		string cleanName = propertyName.StartsWith("pawn.", StringComparison.OrdinalIgnoreCase)
+			? propertyName.Substring(5)
+			: propertyName;
+
+		// Jalur 1: ContextHookRegistry.TryGetPawnVariable
 		try
 		{
-			Type type = rimTalkAssembly.GetType("RimTalk.API.ContextHookRegistry");
-			if (type != null)
-			{
-				MethodInfo method = type.GetMethod("TryGetPawnVariable", BindingFlags.Static | BindingFlags.Public);
-				if (method != null)
-				{
-					// Bersihkan prefix "pawn." kalau kepake dobel
-					string cleanName = propertyName.StartsWith("pawn.", StringComparison.OrdinalIgnoreCase)
-						? propertyName.Substring(5)
-						: propertyName;
+			Type hookType = rimTalkAssembly.GetType("RimTalk.API.ContextHookRegistry");
+			MethodInfo tryGetVar = hookType?.GetMethod(
+				"TryGetPawnVariable",
+				BindingFlags.Static | BindingFlags.Public);
 
-					object[] array = new object[3] { cleanName, pawn, null };
-					if ((bool)method.Invoke(null, array))
+			if (tryGetVar != null)
+			{
+				object[] args = new object[3] { cleanName, pawn, null };
+				object result = tryGetVar.Invoke(null, args);
+				if (result is bool ok && ok)
+				{
+					value = args[2] as string;
+					if (!string.IsNullOrEmpty(value))
 					{
-						value = array[2] as string;
-						if (!string.IsNullOrEmpty(value))
+						return true;
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			LogPropertyFailure("ContextHookRegistry", cleanName, pawn, ex);
+		}
+
+		// Jalur 2: ScribanParser.Render fallback
+		try
+		{
+			Type parserType = rimTalkAssembly.GetType("RimTalk.Prompt.ScribanParser");
+			Type contextType = rimTalkAssembly.GetType("RimTalk.Prompt.PromptContext");
+			MethodInfo renderMethod = parserType?.GetMethod(
+				"Render",
+				BindingFlags.Static | BindingFlags.Public);
+
+			if (contextType != null && renderMethod != null)
+			{
+				object context = CreatePromptContextSafe(contextType, pawn);
+				if (context != null)
+				{
+					string template = "{{pawn." + cleanName + "}}";
+					object[] renderArgs = GetRenderArgsSafe(renderMethod, template, context);
+					if (renderArgs != null)
+					{
+						string rendered = renderMethod.Invoke(null, renderArgs) as string;
+						if (!string.IsNullOrEmpty(rendered) && rendered != template)
 						{
+							value = rendered;
 							return true;
 						}
 					}
 				}
 			}
-			Type type2 = rimTalkAssembly.GetType("RimTalk.Prompt.ScribanParser");
-			Type type3 = rimTalkAssembly.GetType("RimTalk.Prompt.PromptContext");
-			if (type2 != null && type3 != null)
+		}
+		catch (Exception ex)
+		{
+			LogPropertyFailure("ScribanParser", cleanName, pawn, ex);
+		}
+
+		return false;
+	}
+
+	private static object CreatePromptContextSafe(Type contextType, Pawn pawn)
+	{
+		// Coba konstruktor (Pawn, Pawn) atau (Pawn) sesuai versi RimTalk
+		ConstructorInfo ctorTwo = contextType.GetConstructor(new[] { typeof(Pawn), typeof(Pawn) });
+		if (ctorTwo != null)
+		{
+			return ctorTwo.Invoke(new object[] { pawn, null });
+		}
+
+		ConstructorInfo ctorOne = contextType.GetConstructor(new[] { typeof(Pawn) });
+		if (ctorOne != null)
+		{
+			return ctorOne.Invoke(new object[] { pawn });
+		}
+
+		return Activator.CreateInstance(contextType, pawn, null);
+	}
+
+	private static object[] GetRenderArgsSafe(MethodInfo renderMethod, string template, object context)
+	{
+		ParameterInfo[] parameters = renderMethod.GetParameters();
+		if (parameters.Length == 3)
+		{
+			return new object[] { template, context, false };
+		}
+		if (parameters.Length == 2)
+		{
+			return new object[] { template, context };
+		}
+		return null;
+	}
+
+	private static readonly HashSet<string> _failedPropertyLogs = new HashSet<string>();
+
+	public static bool TryGetPawnPropertyValue(string propertyName, Pawn pawn, out string value)
+	{
+		value = null;
+		if (pawn == null || string.IsNullOrEmpty(propertyName))
+		{
+			return false;
+		}
+
+		Assembly rimTalkAssembly = GetRimTalkAssembly();
+		if (rimTalkAssembly == null)
+		{
+			return false;
+		}
+
+		string cleanName = propertyName.StartsWith("pawn.", StringComparison.OrdinalIgnoreCase)
+			? propertyName.Substring(5)
+			: propertyName;
+
+		// Path 1: ContextHookRegistry.TryGetPawnVariable
+		try
+		{
+			Type hookType = rimTalkAssembly.GetType("RimTalk.API.ContextHookRegistry");
+			MethodInfo tryGetVar = hookType?.GetMethod(
+				"TryGetPawnVariable",
+				BindingFlags.Static | BindingFlags.Public);
+
+			if (tryGetVar != null)
 			{
-				object obj = Activator.CreateInstance(type3, pawn, null);
-				string text = "{{pawn." + propertyName + "}}";
-				MethodInfo method2 = type2.GetMethod("Render", BindingFlags.Static | BindingFlags.Public);
-				if (method2 != null)
+				object[] args = new object[3] { cleanName, pawn, null };
+				object result = tryGetVar.Invoke(null, args);
+				if (result is bool ok && ok)
 				{
-					string text2 = method2.Invoke(null, new object[3] { text, obj, false }) as string;
-					if (!string.IsNullOrEmpty(text2) && text2 != text)
+					value = args[2] as string;
+					if (!string.IsNullOrEmpty(value))
 					{
-						value = text2;
 						return true;
 					}
 				}
 			}
-			return false;
 		}
 		catch (Exception ex)
 		{
-			if (Prefs.DevMode)
-			{
-				Log.Warning("[MemoryPatch] TryGetPawnPropertyValue failed: " + ex.Message);
-			}
-			return false;
+			LogPropertyFailure("ContextHookRegistry", cleanName, pawn, ex);
 		}
+
+		// Path 2: ScribanParser.Render fallback
+		try
+		{
+			Type parserType = rimTalkAssembly.GetType("RimTalk.Prompt.ScribanParser");
+			Type contextType = rimTalkAssembly.GetType("RimTalk.Prompt.PromptContext");
+			MethodInfo renderMethod = parserType?.GetMethod(
+				"Render",
+				BindingFlags.Static | BindingFlags.Public);
+
+			if (contextType != null && renderMethod != null)
+			{
+				object context = CreatePromptContextSafe(contextType, pawn);
+				if (context != null)
+				{
+					string template = "{{pawn." + cleanName + "}}";
+					object[] renderArgs = GetRenderArgsSafe(renderMethod, template, context);
+					if (renderArgs != null)
+					{
+						string rendered = renderMethod.Invoke(null, renderArgs) as string;
+						if (!string.IsNullOrEmpty(rendered) && rendered != template)
+						{
+							value = rendered;
+							return true;
+						}
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			LogPropertyFailure("ScribanParser", cleanName, pawn, ex);
+		}
+
+		return false;
+	}
+
+	private static object CreatePromptContextSafe(Type contextType, Pawn pawn)
+	{
+		// Try (Pawn, Pawn) or (Pawn) constructor depending on the RimTalk version
+		ConstructorInfo ctorTwo = contextType.GetConstructor(new[] { typeof(Pawn), typeof(Pawn) });
+		if (ctorTwo != null)
+		{
+			return ctorTwo.Invoke(new object[] { pawn, null });
+		}
+
+		ConstructorInfo ctorOne = contextType.GetConstructor(new[] { typeof(Pawn) });
+		if (ctorOne != null)
+		{
+			return ctorOne.Invoke(new object[] { pawn });
+		}
+
+		return Activator.CreateInstance(contextType, pawn, null);
+	}
+
+	private static object[] GetRenderArgsSafe(MethodInfo renderMethod, string template, object context)
+	{
+		ParameterInfo[] parameters = renderMethod.GetParameters();
+		if (parameters.Length == 3)
+		{
+			return new object[] { template, context, false };
+		}
+		if (parameters.Length == 2)
+		{
+			return new object[] { template, context };
+		}
+		return null;
+	}
+
+	private static void LogPropertyFailure(string stage, string propertyName, Pawn pawn, Exception ex)
+	{
+		if (!Prefs.DevMode)
+		{
+			return;
+		}
+
+		Exception root = ex is TargetInvocationException && ex.InnerException != null
+			? ex.InnerException
+			: ex;
+
+		string key = stage + "|" + propertyName + "|" + root.GetType().Name;
+		lock (_failedPropertyLogs)
+		{
+			if (!_failedPropertyLogs.Add(key))
+			{
+				return; // Avoid spamming identical failure logs
+			}
+		}
+
+		string pawnLabel = pawn?.LabelShort ?? "null";
+		Log.Warning(
+			$"[MemoryPatch] TryGetPawnPropertyValue ({stage}) failed for '{propertyName}' on pawn '{pawnLabel}': " +
+			$"{root.GetType().Name}: {root.Message}");
 	}
 
 	public static void ClearCache()
