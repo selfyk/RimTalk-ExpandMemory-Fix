@@ -1,0 +1,382 @@
+Folder PATH listing for volume Windows-SSD
+Volume serial number is D0DA-B21B
+C:.
+|   folder-structure.txt
+|   README - English build.txt
+|   
++---.vscode
+|       settings.json
+|       
++---1.6
+|   +---Assemblies
+|   |       Newtonsoft.Json.dll
+|   |       RimTalkMemoryPatch.dll
+|   |       
+|   \---Defs
+|           MainTabDefs.xml
+|           MemoryDefs.xml
+|           
++---1.7
+|   +---Assemblies
+|   |       Newtonsoft.Json.dll
+|   |       RimTalk.dll
+|   |       RimTalkMemoryPatch.deps.json
+|   |       RimTalkMemoryPatch.dll
+|   |       Scriban.dll
+|   |       
+|   \---Defs
+|           MainTabDefs.xml
+|           MemoryDefs.xml
+|           
++---About
+|       About.xml
+|       ModIcon.png
+|       Preview.png
+|       PublishedFileId.txt
+|       
++---Languages
+|   |   README.md
+|   |   
+|   +---Catalan
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---ChineseSimplified
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           RimTalk_CommonKnowledge.xml
+|   |           
+|   +---ChineseTraditional
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           
+|   +---Czech
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Danish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Dutch
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---English
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           RimTalk_CommonKnowledge.xml
+|   |           
+|   +---Estonian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Finnish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---French
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---German
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Hungarian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Italian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Japanese
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           
+|   +---Korean
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           
+|   +---Latvian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Lithuanian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Norwegian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Polish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Portuguese
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---PortugueseBrazilian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Romanian
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Russian
+|   |   +---DefInjected
+|   |   |   \---MainButtonDef
+|   |   |           RimTalk_Memory.xml
+|   |   |           
+|   |   \---Keyed
+|   |           MemoryPatch.xml
+|   |           RimTalk.xml
+|   |           RimTalk_CommonKnowledge.xml
+|   |           
+|   +---Slovak
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Spanish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---SpanishLatin
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Swedish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   +---Turkish
+|   |   \---Keyed
+|   |           RimTalk.xml
+|   |           
+|   \---Ukrainian
+|       \---Keyed
+|               RimTalk.xml
+|               
++---Source
+|   |   RimTalkMemoryPatch.csproj
+|   |   __z__ReadOnlyArray.cs
+|   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net48
+|   +---obj
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   RimTalkMemoryPatch.csproj.nuget.dgspec.json
+|   |   |   RimTalkMemoryPatch.csproj.nuget.g.props
+|   |   |   RimTalkMemoryPatch.csproj.nuget.g.targets
+|   |   |   
+|   |   \---Debug
+|   |       |   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+|   |       |   .NETFramework,Version=v4.8.AssemblyAttributes.cs
+|   |       |   RimTalkM.5828181C.Up2Date
+|   |       |   RimTalkMemoryPatch.assets.cache
+|   |       |   RimTalkMemoryPatch.csproj.AssemblyReference.cache
+|   |       |   RimTalkMemoryPatch.csproj.CoreCompileInputs.cache
+|   |       |   RimTalkMemoryPatch.csproj.FileListAbsolute.txt
+|   |       |   RimTalkMemoryPatch.csproj.lscache.stamp
+|   |       |   RimTalkMemoryPatch.dll
+|   |       |   RimTalkMemoryPatch.GeneratedMSBuildEditorConfig.editorconfig
+|   |       |   
+|   |       +---net48
+|   |       |       .NETFramework,Version=v4.8.AssemblyAttributes.cs
+|   |       |       RimTalkMemoryPatch.assets.cache
+|   |       |       RimTalkMemoryPatch.csproj.AssemblyReference.cache
+|   |       |       RimTalkMemoryPatch.csproj.lscache.stamp
+|   |       |       RimTalkMemoryPatch.GeneratedMSBuildEditorConfig.editorconfig
+|   |       |       
+|   |       +---ref
+|   |       |       RimTalkMemoryPatch.dll
+|   |       |       
+|   |       \---refint
+|   |               RimTalkMemoryPatch.dll
+|   |               
+|   +---Properties
+|   |       AssemblyInfo.cs
+|   |       
+|   +---RimTalk.Memory
+|   |       AdvancedScoringSystem.cs
+|   |       CommonKnowledgeAPI.cs
+|   |       CommonKnowledgeEntry.cs
+|   |       CommonKnowledgeEntryExtensions.cs
+|   |       CommonKnowledgeLibrary.cs
+|   |       CompProperties_PawnMemory.cs
+|   |       DynamicMemoryInjection.cs
+|   |       DynamicWeights.cs
+|   |       EventRecordKnowledgeGenerator.cs
+|   |       ExtendedKnowledgeEntry.cs
+|   |       FourLayerMemoryComp.cs
+|   |       KeywordExtractionHelper.cs
+|   |       KeywordExtractionInfo.cs
+|   |       KeywordMatchMode.cs
+|   |       KeywordScore.cs
+|   |       KnowledgeEntryCategory.cs
+|   |       KnowledgeMatchType.cs
+|   |       KnowledgeScore.cs
+|   |       KnowledgeScoreDetail.cs
+|   |       KnowledgeStats.cs
+|   |       MemoryEntry.cs
+|   |       MemoryLayer.cs
+|   |       MemoryManager.cs
+|   |       MemoryQuery.cs
+|   |       MemoryTags.cs
+|   |       MemoryType.cs
+|   |       PawnKeywordInfo.cs
+|   |       PawnMemoryComp.cs
+|   |       PawnStatusKnowledgeGenerator.cs
+|   |       PromptCache.cs
+|   |       PromptNormalizer.cs
+|   |       RoundMemory.cs
+|   |       RoundMemoryManager.cs
+|   |       SceneAnalysisResult.cs
+|   |       SceneAnalyzer.cs
+|   |       SceneType.cs
+|   |       ScoreBreakdown.cs
+|   |       ScoredItem.cs
+|   |       SemanticScoringSystem.cs
+|   |       SuperKeywordEngine.cs
+|   |       WeightedKeyword.cs
+|   |       
+|   +---RimTalk.Memory.AI
+|   |       AIClientFactory.cs
+|   |       AIProvider.cs
+|   |       AIProviderRegistry.cs
+|   |       AIService.cs
+|   |       ApiConfig.cs
+|   |       EmbeddingCacheStats.cs
+|   |       EmbeddingService.cs
+|   |       EmbeddingServiceWrapper.cs
+|   |       Payload.cs
+|   |       
+|   +---RimTalk.Memory.AI.Client
+|   |       ClientPool.cs
+|   |       IAIClient.cs
+|   |       OpenAIClient.cs
+|   |       Player2Client.cs
+|   |       
+|   +---RimTalk.Memory.AI.Client.Dto
+|   |       Choice.cs
+|   |       ErrorDetail.cs
+|   |       ErrorResponse.cs
+|   |       Message.cs
+|   |       OpenAIRequest.cs
+|   |       OpenAIResponse.cs
+|   |       Player2LoginResponse.cs
+|   |       Player2Message.cs
+|   |       Player2Request.cs
+|   |       Usage.cs
+|   |       
+|   +---RimTalk.Memory.AI.Integration
+|   |       RimTalkApiConfigGetter.cs
+|   |       
+|   +---RimTalk.Memory.API
+|   |       KnowledgeVariableProvider.cs
+|   |       MemoryVariableProvider.cs
+|   |       MustacheVariableHelper.cs
+|   |       RimTalkAPIIntegration.cs
+|   |       
+|   +---RimTalk.Memory.Capture
+|   |       CombatMemoryCapturer.cs
+|   |       JobMemoryCapturer.cs
+|   |       
+|   +---RimTalk.Memory.Debug
+|   |       Dialog_InjectionPreview.cs
+|   |       
+|   +---RimTalk.Memory.Injection
+|   |       ABMCollector.cs
+|   |       ELSCollector.cs
+|   |       MemoryFormatter.cs
+|   |       UnifiedMemoryInjector.cs
+|   |       
+|   +---RimTalk.Memory.Maintenance
+|   |       MemoryMaintainer.cs
+|   |       MemorySummarizer.cs
+|   |       
+|   +---RimTalk.Memory.Patches
+|   |       IncidentPatch.cs
+|   |       Patch_GenerateAndProcessTalkAsync.cs
+|   |       PromptContext_FromTalkRequest_Patch.cs
+|   |       ThingWithComps_InitializeComps_Patch.cs
+|   |       
+|   +---RimTalk.Memory.Patches.Capture
+|   |       CustomDialogueService_ExecuteDialogue_Patch.cs
+|   |       Pawn_JobTracker_CleanupCurrentJob_Patch.cs
+|   |       Pawn_JobTracker_StartJob_Patch.cs
+|   |       Pawn_Notify_UsedVerb_Patch.cs
+|   |       RimTalkConversationCapturePatch.cs
+|   |       TalkService_CreateInteraction_Patch.cs
+|   |       
+|   +---RimTalk.Memory.Patches.Injection
+|   |       PresetPreviewGenerator_GeneratePreview_Patch.cs
+|   |       PromptManager_BuildMessagesFromPreset_Patch.cs
+|   |       
+|   +---RimTalk.Memory.Patches.RimChat
+|   |       RpgNpcDialogueArchiveManager_FinalizeSession_Patch.cs
+|   |       RpgNpcDialogueArchiveManager_RecordDiplomacySummary_Patch.cs
+|   |       
+|   +---RimTalk.Memory.UI
+|   |       CommonKnowledgeTranslationKeys.cs
+|   |       CommonKnowledgeUIHelpers.cs
+|   |       Dialog_CommonKnowledge.cs
+|   |       Dialog_CreateMemory.cs
+|   |       Dialog_EditMemory.cs
+|   |       Dialog_PromptEditor.cs
+|   |       Dialog_TagTest.cs
+|   |       Dialog_TextInput.cs
+|   |       ITab_Memory.cs
+|   |       KnowledgeCategory.cs
+|   |       MainTabWindow_Memory.cs
+|   |       SettingsUIDrawers.cs
+|   |       VirtualListView.cs
+|   |       
+|   +---RimTalk.Memory.Utils
+|   |       GenDateExtension.cs
+|   |       JsonUtil.cs
+|   |       MessageUtil.cs
+|   |       RimRingBuffer.cs
+|   |       
+|   +---RimTalk.Memory.VectorDB
+|   |       VectorService.cs
+|   |       
+|   \---RimTalk.MemoryPatch
+|           RimTalkMemoryPatchMod.cs
+|           RimTalkMemoryPatchSettings.cs
+|           
+\---Textures
+    \---UI
+            RimTalkIcon.png
+            
