@@ -129,7 +129,6 @@ public class RoundMemoryManager : GameComponent
 
 	public override void ExposeData()
 	{
-		((GameComponent)this).ExposeData();
 		Scribe_Values.Look<long>(ref _nextRoundMemoryId, "NextRoundMemoryId", 0L, false);
 		LookRoundMemories();
 		Log.Message($"[RoundMemory] ExposeData for RoundMemory: count={_roundMemories.Count}; NextRoundMemoryId: {_nextRoundMemoryId}");

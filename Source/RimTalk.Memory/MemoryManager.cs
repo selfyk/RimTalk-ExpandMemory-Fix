@@ -75,7 +75,6 @@ public class MemoryManager : WorldComponent
 
 	public override void WorldComponentTick()
 	{
-		((WorldComponent)this).WorldComponentTick();
 		if (sessionStartTick == -1)
 		{
 			sessionStartTick = Find.TickManager.TicksGame;
@@ -95,7 +94,6 @@ public class MemoryManager : WorldComponent
 	{
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0048: Invalid comparison between Unknown and I4
-		((WorldComponent)this).ExposeData();
 		Scribe_Values.Look<int>(ref lastDecayTick, "lastDecayTick", 0, false);
 		Scribe_Deep.Look<CommonKnowledgeLibrary>(ref commonKnowledge, "commonKnowledge", Array.Empty<object>());
 		Scribe_Deep.Look<PromptCache>(ref promptCache, "promptCache", Array.Empty<object>());

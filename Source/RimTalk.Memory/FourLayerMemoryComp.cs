@@ -67,10 +67,9 @@ public class FourLayerMemoryComp : ThingComp
 		if ((int)Scribe.mode == 1)
 		{
 			_summarizedIds?.IntersectWith(from m in activeMemories.Concat(situationalMemories).Concat(eventLogMemories).Concat(archiveMemories)
-				where m != null
-				select m.OriginId);
+										  where m != null
+										  select m.OriginId);
 		}
-		((ThingComp)this).PostExposeData();
 		Scribe_Collections.Look<MemoryEntry>(ref activeMemories, "activeMemories", (LookMode)2, Array.Empty<object>());
 		Scribe_Collections.Look<MemoryEntry>(ref situationalMemories, "situationalMemories", (LookMode)2, Array.Empty<object>());
 		Scribe_Collections.Look<MemoryEntry>(ref eventLogMemories, "eventLogMemories", (LookMode)2, Array.Empty<object>());
@@ -101,8 +100,8 @@ public class FourLayerMemoryComp : ThingComp
 		if (!_summarizedIdsInitialized)
 		{
 			SummarizedIds.UnionWith(from m in activeMemories.Concat(situationalMemories).Concat(eventLogMemories)
-				where m != null
-				select m.OriginId);
+									where m != null
+									select m.OriginId);
 			_summarizedIdsInitialized = true;
 		}
 		if (_alreadyUpdateSummarizationType)
@@ -121,7 +120,6 @@ public class FourLayerMemoryComp : ThingComp
 
 	public override void CompTickRare()
 	{
-		((ThingComp)this).CompTickRare();
 		if (Gen.IsHashIntervalTick((Thing)(object)base.parent, 2500))
 		{
 			_summarizer.DailySummarize();
@@ -140,32 +138,32 @@ public class FourLayerMemoryComp : ThingComp
 	{
 		List<MemoryEntry> list = new List<MemoryEntry>();
 		IOrderedEnumerable<MemoryEntry> collection = from m in activeMemories
-			where MatchesQuery(m, query)
-			orderby m.GameTick descending
-			select m;
+													 where MatchesQuery(m, query)
+													 orderby m.GameTick descending
+													 select m;
 		list.AddRange(collection);
 		if (situationalMemories.Count > 0)
 		{
 			IEnumerable<MemoryEntry> collection2 = (from m in situationalMemories
-				where MatchesQuery(m, query)
-				orderby m.CalculateRetrievalScore(null, query.keywords) descending, m.Id
-				select m).Take(5);
+													where MatchesQuery(m, query)
+													orderby m.CalculateRetrievalScore(null, query.keywords) descending, m.Id
+													select m).Take(5);
 			list.AddRange(collection2);
 		}
 		if (query.includeContext && list.Count < query.maxCount)
 		{
 			IEnumerable<MemoryEntry> collection3 = (from m in eventLogMemories
-				where MatchesQuery(m, query)
-				orderby m.CalculateRetrievalScore(null, query.keywords) descending, m.Id
-				select m).Take(query.maxCount - list.Count);
+													where MatchesQuery(m, query)
+													orderby m.CalculateRetrievalScore(null, query.keywords) descending, m.Id
+													select m).Take(query.maxCount - list.Count);
 			list.AddRange(collection3);
 		}
 		if (query.layer == MemoryLayer.Archive)
 		{
 			IEnumerable<MemoryEntry> collection4 = (from m in archiveMemories
-				where MatchesQuery(m, query)
-				orderby m.Importance descending, m.Id
-				select m).Take(3);
+													where MatchesQuery(m, query)
+													orderby m.Importance descending, m.Id
+													select m).Take(3);
 			list.AddRange(collection4);
 		}
 		return list.Take(query.maxCount).ToList();
