@@ -25,7 +25,11 @@ Background facts with tags and an importance, for everyone or for one colonist, 
 Works with OpenAI, DeepSeek, Gemini and others, with its own settings if you do not want to use RimTalk's. Prompts can be normalised with your own text replacement rules. Existing saves remain compatible.
 
 [What this English build changes, compared with the original]
-The mod already had English menus, but hundreds of texts were written into its program file in Chinese, where no language file reaches: the time marks and action notes in the memory window, the header of recorded talks, tags, the edit window, messages, the knowledge library's categories, log lines - and the two instructions that ask the AI for summaries, which is why summaries came back in Chinese. All of it is English now; the layer names are plainer (Fresh, Recent, Day summaries, Long-term) and the "How to use" button holds a real how-to. Core memory mechanics remain intact, with RimWorld 1.7 compatibility verified.
+The mod already had English menus, but hundreds of texts were written into its program file in Chinese, where no language file reaches: the time marks and action notes in the memory window, the header of recorded talks, tags, the edit window, messages, the knowledge library's categories, log lines - and the two instructions that ask the AI for summaries, which is why summaries came back in Chinese. All of it is English now; the layer names are plainer (Fresh, Recent, Day summaries, Long-term) and the "How to use" button holds a real how-to. Core memory mechanics remain intact.
+
+[RimWorld 1.7 Fix by MoshB]
+- Updated and verified compatibility for RimWorld 1.7.
+- Clean optional debug logging (off by default): properly detects player announcements ("To=Everyone"), reads pawn chat responses cleanly, and avoids duplicate logging alongside RimTalk-ExpandActions.
 
 [Requirements]
 - Harmony

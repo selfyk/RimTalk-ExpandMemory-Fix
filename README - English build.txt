@@ -1,10 +1,21 @@
-RimTalk - Expand Memory (English build)
-=======================================
-The original mod is by SANGUO (Steam Workshop id 3608181242). This is the same mod with all of its text in
-English. Nothing about how the mod works was changed. Use it INSTEAD of the original: both carry the same mod
-id, so the game loads only one of them.
+RimTalk - Expand Memory (English build - 1.7 Fix)
+=================================================
+Original mod by SANGUO (Steam Workshop id 3608181242).
+English build by concrete.
+RimWorld 1.7 update and fixes by MoshB.
+
+This is the same mod with all of its text in English, updated and verified for RimWorld 1.7.
+Use it INSTEAD of the original: both carry the same mod id, so the game loads only one of them.
 
 Needs: Harmony, RimTalk. Load order: Harmony ... RimTalk, this mod. For RimWorld 1.7.
+
+
+1.7 Fix Notes (MoshB):
+- Verified RimWorld 1.7 compatibility.
+- Cleaned up optional chat debug logging (toggleable, off by default):
+  * Correctly marks player announcements as "To=Everyone".
+  * Properly unpacks and displays pawn chat replies.
+  * Separated from RimTalk-ExpandActions bridge logs to prevent duplicates.
 
 
 1. WHAT WAS CHINESE, AND WHAT IS ENGLISH NOW
