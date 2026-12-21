@@ -23,13 +23,10 @@ public class CommonKnowledgeLibrary : IExposable
 
 	public void ExposeData()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Invalid comparison between Unknown and I4
-		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Invalid comparison between Unknown and I4
 		Scribe_Collections.Look<CommonKnowledgeEntry>(ref entries, "commonKnowledge", (LookMode)2, Array.Empty<object>());
 		ExtendedKnowledgeEntry.ExposeData();
-		if ((int)Scribe.mode == 1 && RimTalkMemoryPatchMod.Settings.enableVectorEnhancement)
+		bool vectorEnabled = RimTalkMemoryPatchMod.Settings?.enableVectorEnhancement ?? false;
+		if ((int)Scribe.mode == 1 && vectorEnabled)
 		{
 			try
 			{
@@ -69,7 +66,7 @@ public class CommonKnowledgeLibrary : IExposable
 		{
 			entries = new List<CommonKnowledgeEntry>();
 		}
-		if (!RimTalkMemoryPatchMod.Settings.enableVectorEnhancement)
+		if (!vectorEnabled)
 		{
 			return;
 		}

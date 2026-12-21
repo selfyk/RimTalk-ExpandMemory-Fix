@@ -79,10 +79,13 @@ public class MemoryManager : WorldComponent
 		{
 			sessionStartTick = Find.TickManager.TicksGame;
 		}
-		if (Find.TickManager.TicksGame - sessionStartTick >= 200 && Find.TickManager.TicksGame - lastDecayTick >= 2500)
+
+		int ticksGame = Find.TickManager.TicksGame;
+		if (ticksGame - sessionStartTick >= 200 && ticksGame - lastDecayTick >= 2500)
 		{
-			lastDecayTick = Find.TickManager.TicksGame;
-			if (RimTalkMemoryPatchMod.Settings.enablePawnStatusKnowledge)
+			lastDecayTick = ticksGame;
+			var settings = RimTalkMemoryPatchMod.Settings;
+			if (settings != null && settings.enablePawnStatusKnowledge)
 			{
 				PawnStatusKnowledgeGenerator.UpdateAllColonistStatus();
 			}
@@ -92,12 +95,12 @@ public class MemoryManager : WorldComponent
 
 	public override void ExposeData()
 	{
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Invalid comparison between Unknown and I4
-		Scribe_Values.Look<int>(ref lastDecayTick, "lastDecayTick", 0, false);
-		Scribe_Deep.Look<CommonKnowledgeLibrary>(ref commonKnowledge, "commonKnowledge", Array.Empty<object>());
-		Scribe_Deep.Look<PromptCache>(ref promptCache, "promptCache", Array.Empty<object>());
-		if ((int)Scribe.mode == 4)
+		base.ExposeData();
+		Scribe_Values.Look(ref lastDecayTick, "lastDecayTick", 0, false);
+		Scribe_Deep.Look(ref commonKnowledge, "commonKnowledge", Array.Empty<object>());
+		Scribe_Deep.Look(ref promptCache, "promptCache", Array.Empty<object>());
+
+		if (Scribe.mode == LoadSaveMode.PostLoadInit)
 		{
 			if (commonKnowledge == null)
 			{

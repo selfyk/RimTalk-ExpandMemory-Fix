@@ -53,9 +53,15 @@ public class RimTalkMemoryPatchMod : Mod
 
 	public override void WriteSettings()
 	{
-		Settings?.Write();
-		PromptNormalizer.UpdateRules(Settings.normalizationRules);
-		RimTalkMemoryPatchSettings settings = Settings;
+		var settings = Settings;
+		if (settings == null)
+		{
+			return;
+		}
+
+		settings.Write();
+		PromptNormalizer.UpdateRules(settings.normalizationRules);
+
 		int apiSettingsHash = GetApiSettingsHash(settings);
 		if (apiSettingsHash != _apiSettingsHash)
 		{
@@ -67,16 +73,25 @@ public class RimTalkMemoryPatchMod : Mod
 
 	private int GetApiSettingsHash(RimTalkMemoryPatchSettings settings)
 	{
+		if (settings == null)
+		{
+			return 0;
+		}
+
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendLine(settings.UseRimTalkAIConfig.ToString());
 		if (settings.ApiConfigs != null)
 		{
 			foreach (global::RimTalk.Memory.AI.ApiConfig apiConfig in settings.ApiConfigs)
 			{
+				if (apiConfig == null)
+				{
+					continue;
+				}
 				stringBuilder.AppendLine(apiConfig.Provider.ToString());
-				stringBuilder.AppendLine(apiConfig.ApiKey);
-				stringBuilder.AppendLine(apiConfig.CustomModelName);
-				stringBuilder.AppendLine(apiConfig.CustomUrl);
+				stringBuilder.AppendLine(apiConfig.ApiKey ?? string.Empty);
+				stringBuilder.AppendLine(apiConfig.CustomModelName ?? string.Empty);
+				stringBuilder.AppendLine(apiConfig.CustomUrl ?? string.Empty);
 				stringBuilder.AppendLine(apiConfig.IsEnabled.ToString());
 			}
 		}
