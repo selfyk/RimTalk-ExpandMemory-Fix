@@ -238,6 +238,8 @@ public class RimTalkMemoryPatchSettings : ModSettings
 
 	public bool EnableAILog;
 
+	public bool enableChatDebugLog = true;
+
 	public bool UseRimTalkAIConfig = true;
 
 	public List<global::RimTalk.Memory.AI.ApiConfig> ApiConfigs = new List<global::RimTalk.Memory.AI.ApiConfig>();
@@ -362,7 +364,8 @@ public class RimTalkMemoryPatchSettings : ModSettings
 		Scribe_Values.Look<int>(ref ArchiveIntervalDays, "fourLayer_archiveIntervalDays", 15, false);
 		Scribe_Values.Look<int>(ref maxArchiveMemories, "fourLayer_maxArchiveMemories", 50, false);
 		Scribe_Values.Look<bool>(ref EnableAILog, "EnableAILog", false, false);
-		Scribe_Values.Look<bool>(ref UseRimTalkAIConfig, "UseRimTalkConfig", true, false);
+		Scribe_Values.Look<bool>(ref enableChatDebugLog, "enableChatDebugLog", true, false);
+		DialogueDebugLogConfig.EnableChatDebugLog = enableChatDebugLog; Scribe_Values.Look<bool>(ref UseRimTalkAIConfig, "UseRimTalkConfig", true, false);
 		Scribe_Collections.Look<global::RimTalk.Memory.AI.ApiConfig>(ref ApiConfigs, "ApiConfigs", (LookMode)2, Array.Empty<object>());
 		if ((int)Scribe.mode == 4 && ApiConfigs == null)
 		{
@@ -782,7 +785,8 @@ public class RimTalkMemoryPatchSettings : ModSettings
 		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
 		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 		listing.CheckboxLabeled((Translator.Translate("RimTalk_Settings_EnableAILog")), ref EnableAILog, (string)null, 0f, 1f);
-		listing.CheckboxLabeled((Translator.Translate("RimTalk_Settings_PreferRimTalkAI")), ref UseRimTalkAIConfig, (string)null, 0f, 1f);
+		listing.CheckboxLabeled("Enable player + pawn chat debug log", ref enableChatDebugLog, "Logs player input and pawn replies to Player.log", 0f, 1f);
+		DialogueDebugLogConfig.EnableChatDebugLog = enableChatDebugLog; listing.CheckboxLabeled((Translator.Translate("RimTalk_Settings_PreferRimTalkAI")), ref UseRimTalkAIConfig, (string)null, 0f, 1f);
 		if (UseRimTalkAIConfig)
 		{
 			GUI.color = new Color(0.8f, 1f, 0.8f);

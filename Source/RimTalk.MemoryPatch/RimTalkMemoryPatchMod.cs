@@ -33,8 +33,7 @@ public class RimTalkMemoryPatchMod : Mod
 		_settings = ((Mod)this).GetSettings<RimTalkMemoryPatchSettings>();
 		_apiSettingsHash = GetApiSettingsHash(_settings);
 		PromptNormalizer.UpdateRules(Settings.normalizationRules);
-		new Harmony("cj.rimtalk.expandmemory").PatchAll();
-		Log.Message("[RimTalk-Expand Memory] Loaded successfully");
+		new Harmony("cj.rimtalk.expandmemory").PatchAll(typeof(RimTalkMemoryPatchMod).Assembly); Log.Message("[RimTalk-Expand Memory] Loaded successfully");
 		if (Prefs.DevMode)
 		{
 			Log.Message($"[PromptNormalizer] Initialized with {PromptNormalizer.GetActiveRuleCount()} active rules");
