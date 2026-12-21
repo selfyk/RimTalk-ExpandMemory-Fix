@@ -1,0 +1,89 @@
+using System;
+using System.Linq;
+using HarmonyLib;
+using Verse;
+
+namespace RimTalk.Memory.Debug;
+
+public static class DialogueDebugLogConfig
+{
+    // Main toggle: link this to ModSettings once the UI is ready
+    public static bool EnableChatDebugLog = false;
+}
+
+[HarmonyPatch]
+public static class PlayerChatDebugPatch
+{
+    private static bool Prepare()
+    {
+        var type = AccessTools.TypeByName("RimTalk.Service.CustomDialogueService");
+        return type != null && AccessTools.Method(
+            type,
+            "ExecuteDialogue",
+            new[] { typeof(Pawn), typeof(Pawn), typeof(string), typeof(bool), typeof(string) }) != null;
+    }
+
+    private static System.Reflection.MethodBase TargetMethod()
+    {
+        var type = AccessTools.TypeByName("RimTalk.Service.CustomDialogueService");
+        if (type == null) return null;
+
+        var method = AccessTools.Method(
+            type,
+            "ExecuteDialogue",
+            new[] { typeof(Pawn), typeof(Pawn), typeof(string), typeof(bool), typeof(string) });
+
+        if (DialogueDebugLogConfig.EnableChatDebugLog)
+        {
+            Log.Message($"[MemoryDebugLog] Hooked ExecuteDialogue: {method != null} | Params={string.Join(", ", method?.GetParameters().Select(p => p.ParameterType.Name + " " + p.Name) ?? Array.Empty<string>())}");
+        }
+        return method;
+    }
+
+    private static void Postfix(object[] __args)
+    {
+        if (!DialogueDebugLogConfig.EnableChatDebugLog || __args == null)
+            return;
+
+        string message = __args.OfType<string>().FirstOrDefault(s => !string.IsNullOrWhiteSpace(s));
+        if (string.IsNullOrWhiteSpace(message))
+            return;
+
+        var pawns = __args.OfType<Pawn>().ToList();
+        string from = pawns.ElementAtOrDefault(0)?.LabelShort ?? "Player";
+        string to = pawns.ElementAtOrDefault(1)?.LabelShort ?? "None";
+        Log.Message($"[MemoryDebugLog] PlayerChat | From={from} -> To={to} | Text={message}");
+    }
+}
+
+[HarmonyPatch]
+public static class PawnChatDebugPatch
+{
+    private static bool Prepare()
+    {
+        var type = AccessTools.TypeByName("RimTalk.Service.TalkService");
+        return type != null && AccessTools.Method(type, "AddResponsesToHistory") != null;
+    }
+
+    private static System.Reflection.MethodBase TargetMethod()
+    {
+        var type = AccessTools.TypeByName("RimTalk.Service.TalkService");
+        if (type == null) return null;
+
+        var method = AccessTools.Method(type, "AddResponsesToHistory");
+        if (DialogueDebugLogConfig.EnableChatDebugLog)
+        {
+            Log.Message($"[MemoryDebugLog] Hooked AddResponsesToHistory: {method != null} | Params={string.Join(", ", method?.GetParameters().Select(p => p.ParameterType.Name + " " + p.Name) ?? Array.Empty<string>())}");
+        }
+        return method;
+    }
+
+    private static void Postfix(object[] __args)
+    {
+        if (!DialogueDebugLogConfig.EnableChatDebugLog || __args == null)
+            return;
+
+        // Safely print arguments to inspect the pawn response structure
+        Log.Message($"[MemoryDebugLog] PawnChat | Args={__args.Length} | Data={string.Join(" | ", __args.Select(a => a?.ToString() ?? "null"))}");
+    }
+}
