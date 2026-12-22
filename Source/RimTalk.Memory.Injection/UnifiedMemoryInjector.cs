@@ -8,7 +8,7 @@ public static class UnifiedMemoryInjector
 {
 	public static string Inject(Pawn pawn, string dialogueContext)
 	{
-		if (pawn == null)
+		if (pawn == null || pawn.Destroyed || !pawn.Spawned || pawn.Map == null)
 		{
 			return string.Empty;
 		}
@@ -49,10 +49,11 @@ public static class UnifiedMemoryInjector
 		abmCount = 0;
 		elsCount = 0;
 		totalCount = 0;
-		if (pawn == null)
+		if (pawn == null || pawn.Destroyed || !pawn.Spawned || pawn.Map == null)
 		{
 			return string.Empty;
 		}
+
 		RimTalkMemoryPatchSettings settings = RimTalkMemoryPatchMod.Settings;
 		int maxRounds = settings?.maxABMInjectionRounds ?? 3;
 		int num = settings?.maxInjectedMemories ?? 10;
@@ -78,7 +79,7 @@ public static class UnifiedMemoryInjector
 
 	public static string InjectABMOnly(Pawn pawn)
 	{
-		if (pawn == null)
+		if (pawn == null || pawn.Destroyed || !pawn.Spawned || pawn.Map == null)
 		{
 			return string.Empty;
 		}

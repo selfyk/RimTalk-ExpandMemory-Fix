@@ -144,7 +144,7 @@ public class JobMemoryCapturer
 
 	public static void ExtractJobInfoEnter(Job job, Pawn pawn)
 	{
-		if (RimTalkMemoryPatchMod.Settings.EnableActionMemory && pawn != null && pawn.IsColonist)
+		if (RimTalkMemoryPatchMod.Settings.EnableActionMemory && pawn != null && pawn.IsColonist && pawn.Spawned && !pawn.Destroyed && pawn.Map != null)
 		{
 			JobDef val = job?.def;
 			if (val != null && !_jobsToIgnore.Contains(val))
@@ -158,7 +158,7 @@ public class JobMemoryCapturer
 	{
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Invalid comparison between Unknown and I4
-		if (RimTalkMemoryPatchMod.Settings.EnableActionMemory && pawn != null && pawn.IsColonist)
+		if (RimTalkMemoryPatchMod.Settings.EnableActionMemory && pawn != null && pawn.IsColonist && pawn.Spawned && !pawn.Destroyed && pawn.Map != null)
 		{
 			JobDef val = job?.def;
 			if (val != null && !_jobsToIgnore.Contains(val) && ((int)condition == 2 || _jobsAlwaysCapture.Contains(val)))
