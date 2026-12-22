@@ -127,9 +127,20 @@ public static class MustacheVariableHelper
 			return false;
 		}
 
+		// After: safe fallback for "race" + guard around ScribanParser.Render
 		string cleanName = propertyName.StartsWith("pawn.", StringComparison.OrdinalIgnoreCase)
 			? propertyName.Substring(5)
 			: propertyName;
+
+		if (string.Equals(cleanName, "race", StringComparison.OrdinalIgnoreCase))
+		{
+			value = pawn.def?.label;
+			if (!string.IsNullOrEmpty(value))
+			{
+				return true;
+			}
+			return false;
+		}
 
 		// Jalur 1: ContextHookRegistry.TryGetPawnVariable
 		try
@@ -188,7 +199,14 @@ public static class MustacheVariableHelper
 		}
 		catch (Exception ex)
 		{
-			LogPropertyFailure("ScribanParser", cleanName, pawn, ex);
+			Exception root = ex is TargetInvocationException ti && ti.InnerException != null
+				? ti.InnerException
+				: ex;
+
+			if (root.GetType().Name != "ScriptRuntimeException")
+			{
+				LogPropertyFailure("ScribanParser", cleanName, pawn, root);
+			}
 		}
 
 		return false;
@@ -233,9 +251,11 @@ public static class MustacheVariableHelper
 			return;
 		}
 
-		Exception root = ex is TargetInvocationException && ex.InnerException != null
-			? ex.InnerException
-			: ex;
+		Exception root = ex;
+		while (root is TargetInvocationException ti && ti.InnerException != null)
+		{
+			root = ti.InnerException;
+		}
 
 		string key = stage + "|" + propertyName + "|" + root.GetType().Name;
 		lock (_failedPropertyLogs)
