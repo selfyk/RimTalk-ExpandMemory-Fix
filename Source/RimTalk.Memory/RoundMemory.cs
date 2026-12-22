@@ -28,8 +28,7 @@ public class RoundMemory : MemoryEntry, IExposable
 		: base(string.Empty, MemoryType.Conversation, MemoryLayer.Active)
 	{
 		Pawns = pawns ?? new HashSet<Pawn>();
-		Pawns.RemoveWhere((Pawn p) => p == null);
-		RoundMemoryUniqueID = RoundMemoryManager.GetNewRoundMemoryId();
+		Pawns.RemoveWhere((Pawn p) => p == null || p.Destroyed); RoundMemoryUniqueID = RoundMemoryManager.GetNewRoundMemoryId();
 		TickManager tickManager = Find.TickManager;
 		AbsTick = ((tickManager != null) ? tickManager.TicksAbs : (-1L));
 		if (Pawns.Count == 0)

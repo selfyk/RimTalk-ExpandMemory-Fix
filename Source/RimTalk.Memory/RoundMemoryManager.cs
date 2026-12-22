@@ -7,6 +7,7 @@ using RimTalk.Memory.Utils;
 using RimTalk.MemoryPatch;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace RimTalk.Memory;
 
@@ -218,6 +219,75 @@ public class RoundMemoryManager : GameComponent
 						Log.Message("[RoundMemory] ABM reference fixed");
 					}
 				}
+			}
+		}
+	}
+
+	public static void CleanupCompletedOrdersForPawn(Pawn pawn, Job curJob, JobCondition condition)
+	{
+		if (pawn == null || curJob?.def == null || Current.Game == null || _instance == null)
+		{
+			return;
+		}
+
+		// Only clean up when a job finishes successfully, not when interrupted/queued.
+		if (condition != JobCondition.Succeeded)
+		{
+			return;
+		}
+
+		string defName = curJob.def.defName ?? string.Empty;
+		bool isHaulOrChop = defName.IndexOf("Haul", StringComparison.OrdinalIgnoreCase) >= 0
+			|| defName.IndexOf("CutPlant", StringComparison.OrdinalIgnoreCase) >= 0
+			|| defName.IndexOf("Chop", StringComparison.OrdinalIgnoreCase) >= 0;
+		if (!isHaulOrChop)
+		{
+			return;
+		}
+
+		FourLayerMemoryComp comp = ThingCompUtility.TryGetComp<FourLayerMemoryComp>((Thing)(object)pawn);
+		if (comp?.ActiveMemories == null || comp.ActiveMemories.Count == 0)
+		{
+			return;
+		}
+
+		string pawnName = ((Entity)pawn).LabelShort;
+		for (int i = comp.ActiveMemories.Count - 1; i >= 0; i--)
+		{
+			if (comp.ActiveMemories[i] is not RoundMemory rm || string.IsNullOrEmpty(rm.Content))
+			{
+				continue;
+			}
+
+			string[] lines = rm.Content.Split('\n');
+			if (lines.Length <= 1)
+			{
+				continue;
+			}
+
+			List<string> kept = new List<string>(lines.Length);
+			bool changed = false;
+			for (int l = 0; l < lines.Length; l++)
+			{
+				string line = lines[l];
+				bool isStaleOrderLine = l > 0
+					&& (line.IndexOf("[PendingOrder", StringComparison.OrdinalIgnoreCase) >= 0
+						|| line.IndexOf("WaitingToWake", StringComparison.OrdinalIgnoreCase) >= 0
+						|| (line.IndexOf("haul", StringComparison.OrdinalIgnoreCase) >= 0
+							&& !string.IsNullOrEmpty(pawnName)
+							&& line.IndexOf(pawnName, StringComparison.OrdinalIgnoreCase) >= 0
+							&& line.IndexOf("completed", StringComparison.OrdinalIgnoreCase) >= 0));
+				if (isStaleOrderLine)
+				{
+					changed = true;
+					continue;
+				}
+				kept.Add(line);
+			}
+
+			if (changed)
+			{
+				rm.Content = string.Join("\n", kept);
 			}
 		}
 	}

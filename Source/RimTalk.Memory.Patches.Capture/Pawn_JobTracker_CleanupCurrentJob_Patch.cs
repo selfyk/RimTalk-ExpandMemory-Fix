@@ -13,5 +13,6 @@ public static class Pawn_JobTracker_CleanupCurrentJob_Patch
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		JobMemoryCapturer.BuildJobMemoryEnter(condition, ___curJob, ___pawn);
+		RoundMemoryManager.CleanupCompletedOrdersForPawn(___pawn, ___curJob, condition);
 	}
 }
